@@ -1,0 +1,86 @@
+name: Security & Dependency Checks
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  schedule:
+    - cron: "0 8 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  secret-hygiene:
+    name: Secret & Environment Hygiene Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Ensure .env and key files are never tracked
+        shell: bash
+        run: |
+          tracked_secrets="$(git ls-files | grep -E '(^|/)\.env($|\..+)|\.pem$|\.key$|mnemonic|seedphrase' | grep -vE '(^|/)\.env\.example$' || true)"
+          if [ -n "$tracked_secrets" ]; then
+            echo "::error::Sensitive file tracked in Git:"
+            echo "$tracked_secrets"
+            exit 1
+          fi
+          echo "Tracked file hygiene check passed."
+
+      - name: Scan tracked files for hardcoded private keys
+        shell: bash
+        run: |
+          matches="$(git grep -nEI 'PRIVATE_KEY[[:space:]]*=[[:space:]]*["'"'"']?(0x)?[0-9a-fA-F]{64}' -- ':!.env.example' || true)"
+          if [ -n "$matches" ]; then
+            echo "::error::Potential hardcoded private key found in tracked files!"
+            echo "$matches" | cut -d: -f1,2
+            exit 1
+          fi
+          echo "No hardcoded PRIVATE_KEY values detected."
+
+  dependency-audit:
+    name: Dependency Vulnerability Audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Report npm dependency audit summary
+        shell: bash
+        continue-on-error: true
+        run: |
+          echo "### Root Dependency Audit Summary" >> "$GITHUB_STEP_SUMMARY"
+          echo '```text' >> "$GITHUB_STEP_SUMMARY"
+          npm audit --omit=dev 2>&1 >> "$GITHUB_STEP_SUMMARY" || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          npm audit || true
+
+      - name: Enforce zero critical vulnerabilities (root)
+        run: npm audit --audit-level=critical
+
+      - name: Enforce zero critical vulnerabilities (frontend, when present)
+        shell: bash
+        run: |
+          if [ -f "frontend/package-lock.json" ]; then
+            cd frontend && npm audit --audit-level=critical
+          else
+            echo "Frontend workspace not yet scaffolded; skipping frontend audit."
+          fi

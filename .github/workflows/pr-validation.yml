@@ -1,0 +1,63 @@
+name: Pull Request Validation
+
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - edited
+      - synchronize
+      - reopened
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: pr-validation-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate-pr:
+    name: Validate PR Title, Description & Hygiene
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout PR head
+        uses: actions/checkout@v4
+
+      - name: Validate Conventional Commit PR title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        shell: bash
+        run: |
+          pattern='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-zA-Z0-9._/-]+\))?!?: .+'
+          if [[ ! "$PR_TITLE" =~ $pattern ]]; then
+            echo "::error::PR title must follow Conventional Commits (e.g., 'feat: add operator registration'). Got: '$PR_TITLE'"
+            exit 1
+          fi
+          echo "PR title matches Conventional Commits: $PR_TITLE"
+
+      - name: Validate PR description is provided
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        shell: bash
+        run: |
+          trimmed="$(echo "$PR_BODY" | tr -d '[:space:]')"
+          if [ -z "$trimmed" ]; then
+            echo "::error::PR description cannot be empty. Please complete the Pull Request template and link the related issue."
+            exit 1
+          fi
+          echo "PR description is present."
+
+      - name: Verify no secret or environment files are tracked
+        shell: bash
+        run: |
+          forbidden="$(git ls-files | grep -E '(^|/)\.env($|\..+)|\.pem$|\.key$' | grep -vE '(^|/)\.env\.example$' || true)"
+          if [ -n "$forbidden" ]; then
+            echo "::error::Forbidden secret or environment file detected in repository:"
+            echo "$forbidden"
+            exit 1
+          fi
+          echo "No forbidden secret or environment files tracked."
