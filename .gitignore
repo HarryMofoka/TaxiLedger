@@ -18,10 +18,12 @@ coverage/
 coverage.json
 typechain-types/
 
-# Frontend build outputs (Next.js / Vercel)
+# Frontend build outputs (Vite / Next.js / Vercel)
 frontend/.next/
 frontend/out/
 frontend/build/
+dist/
+*.tsbuildinfo
 .vercel
 
 # Logs
