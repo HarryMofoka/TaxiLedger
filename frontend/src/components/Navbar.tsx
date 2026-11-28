@@ -1,21 +1,23 @@
 import React, { useState } from 'react';
-import { Home, Menu, Wallet, X, CheckCircle2 } from 'lucide-react';
+import { Home, LayoutDashboard, Menu, Wallet, X, CheckCircle2 } from 'lucide-react';
 import { TaxiMark } from './Icons';
 
 interface NavbarProps {
   activeSection: string;
   onNavigate: (sectionId: string) => void;
+  onOpenDashboard: () => void;
+  onOpenVerifyPage: () => void;
   walletAddress: string | null;
-  onOpenWalletModal: () => void;
-  onOpenVerifyModal: () => void;
+  onConnectWallet: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   activeSection,
   onNavigate,
+  onOpenDashboard,
+  onOpenVerifyPage,
   walletAddress,
-  onOpenWalletModal,
-  onOpenVerifyModal,
+  onConnectWallet,
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -30,7 +32,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const handleNavClick = (id: string) => {
     setMobileOpen(false);
     if (id === 'verify') {
-      onOpenVerifyModal();
+      onOpenVerifyPage();
       return;
     }
     onNavigate(id);
@@ -64,7 +66,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </a>
 
           {/* Center Links (Desktop) */}
-          <div className="hidden md:flex items-center gap-1.5 lg:gap-3">
+          <div className="hidden md:flex items-center gap-1.5 lg:gap-2.5">
             {navItems.map((item) => {
               const isActive = activeSection === item.id;
               return (
@@ -85,21 +87,30 @@ export const Navbar: React.FC<NavbarProps> = ({
             })}
           </div>
 
-          {/* Right CTA + Mobile Toggle */}
-          <div className="flex items-center gap-2.5">
+          {/* Right CTAs + Mobile Toggle */}
+          <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={onOpenWalletModal}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#9AF5B4] hover:bg-[#AEF9C3] active:scale-[0.98] text-[#062018] text-[13px] sm:text-[13.5px] font-semibold shadow-[0_6px_18px_rgba(154,245,180,0.28)] transition cursor-pointer"
+              onClick={onOpenDashboard}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#B5FF43] hover:bg-[#c5ff66] text-[#001B18] text-[13px] font-bold transition cursor-pointer"
+            >
+              <LayoutDashboard className="w-3.5 h-3.5" />
+              <span>Dashboard</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onConnectWallet}
+              className="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-emerald-400/25 text-white text-[13px] font-semibold transition cursor-pointer"
             >
               {shortAddress ? (
                 <>
-                  <CheckCircle2 className="w-4 h-4 text-[#0D6E41]" />
-                  <span>{shortAddress}</span>
+                  <CheckCircle2 className="w-4 h-4 text-[#63E99B]" />
+                  <span className="font-mono text-[12px]">{shortAddress}</span>
                 </>
               ) : (
                 <>
-                  <Wallet className="w-4 h-4 stroke-[2.2]" />
+                  <Wallet className="w-3.5 h-3.5 text-[#9AF5B4]" />
                   <span>Connect Wallet</span>
                 </>
               )}
@@ -137,6 +148,16 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </button>
               );
             })}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenDashboard();
+              }}
+              className="w-full flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#B5FF43] text-[#001B18] text-sm font-bold cursor-pointer"
+            >
+              <LayoutDashboard className="w-4 h-4" /> Open Association Dashboard
+            </button>
           </div>
         )}
       </div>
