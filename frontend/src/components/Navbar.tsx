@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
-import { Home, LayoutDashboard, Menu, Wallet, X, CheckCircle2 } from 'lucide-react';
+import { Home, LayoutDashboard, LogIn, Menu, UserPlus, Wallet, X, CheckCircle2 } from 'lucide-react';
 import { TaxiMark } from './Icons';
 
 interface NavbarProps {
   activeSection: string;
+  isAuthenticated: boolean;
   onNavigate: (sectionId: string) => void;
   onOpenDashboard: () => void;
+  onOpenSignIn: () => void;
+  onOpenSignUp: () => void;
   onOpenVerifyPage: () => void;
   walletAddress: string | null;
   onConnectWallet: () => void;
@@ -13,8 +16,11 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({
   activeSection,
+  isAuthenticated,
   onNavigate,
   onOpenDashboard,
+  onOpenSignIn,
+  onOpenSignUp,
   onOpenVerifyPage,
   walletAddress,
   onConnectWallet,
@@ -66,7 +72,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </a>
 
           {/* Center Links (Desktop) */}
-          <div className="hidden md:flex items-center gap-1.5 lg:gap-2.5">
+          <div className="hidden md:flex items-center gap-1.5 lg:gap-2">
             {navItems.map((item) => {
               const isActive = activeSection === item.id;
               return (
@@ -87,34 +93,59 @@ export const Navbar: React.FC<NavbarProps> = ({
             })}
           </div>
 
-          {/* Right CTAs + Mobile Toggle */}
+          {/* Right Auth & Wallet CTAs */}
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={onOpenDashboard}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#B5FF43] hover:bg-[#c5ff66] text-[#001B18] text-[13px] font-bold transition cursor-pointer"
-            >
-              <LayoutDashboard className="w-3.5 h-3.5" />
-              <span>Dashboard</span>
-            </button>
+            {isAuthenticated ? (
+              <button
+                type="button"
+                onClick={onOpenDashboard}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#B5FF43] hover:bg-[#c5ff66] text-[#001B18] text-[13px] font-bold transition cursor-pointer"
+              >
+                <LayoutDashboard className="w-3.5 h-3.5" />
+                <span>Dashboard</span>
+              </button>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={onOpenSignIn}
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-emerald-400/25 text-white text-[13px] font-semibold transition cursor-pointer"
+                >
+                  <LogIn className="w-3.5 h-3.5 text-[#9AF5B4]" />
+                  <span>Sign In</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={onOpenSignUp}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#B5FF43] hover:bg-[#c5ff66] text-[#001B18] text-[13px] font-bold transition cursor-pointer"
+                >
+                  <UserPlus className="w-3.5 h-3.5" />
+                  <span>Sign Up</span>
+                </button>
+              </>
+            )}
 
-            <button
-              type="button"
-              onClick={onConnectWallet}
-              className="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-emerald-400/25 text-white text-[13px] font-semibold transition cursor-pointer"
-            >
-              {shortAddress ? (
-                <>
-                  <CheckCircle2 className="w-4 h-4 text-[#63E99B]" />
-                  <span className="font-mono text-[12px]">{shortAddress}</span>
-                </>
-              ) : (
-                <>
-                  <Wallet className="w-3.5 h-3.5 text-[#9AF5B4]" />
-                  <span>Connect Wallet</span>
-                </>
-              )}
-            </button>
+            {shortAddress && (
+              <button
+                type="button"
+                onClick={onConnectWallet}
+                className="hidden xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/10 border border-emerald-400/25 text-white text-[12px] font-mono cursor-pointer"
+              >
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#63E99B]" />
+                <span>{shortAddress}</span>
+              </button>
+            )}
+
+            {!shortAddress && isAuthenticated && (
+              <button
+                type="button"
+                onClick={onConnectWallet}
+                className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-emerald-400/25 text-white text-[12.5px] font-semibold cursor-pointer"
+              >
+                <Wallet className="w-3.5 h-3.5 text-[#9AF5B4]" />
+                <span>Connect Wallet</span>
+              </button>
+            )}
 
             <button
               type="button"
@@ -148,16 +179,41 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </button>
               );
             })}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onOpenDashboard();
-              }}
-              className="w-full flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#B5FF43] text-[#001B18] text-sm font-bold cursor-pointer"
-            >
-              <LayoutDashboard className="w-4 h-4" /> Open Association Dashboard
-            </button>
+            {isAuthenticated ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  onOpenDashboard();
+                }}
+                className="w-full flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#B5FF43] text-[#001B18] text-sm font-bold cursor-pointer"
+              >
+                <LayoutDashboard className="w-4 h-4" /> Open Dashboard
+              </button>
+            ) : (
+              <div className="grid grid-cols-2 gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onOpenSignIn();
+                  }}
+                  className="py-2.5 rounded-xl border border-emerald-400/25 text-white text-sm font-semibold cursor-pointer"
+                >
+                  Sign In
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onOpenSignUp();
+                  }}
+                  className="py-2.5 rounded-xl bg-[#B5FF43] text-[#001B18] text-sm font-bold cursor-pointer"
+                >
+                  Sign Up
+                </button>
+              </div>
+            )}
           </div>
         )}
       </div>

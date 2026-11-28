@@ -33,7 +33,7 @@ export const ActivityPage: React.FC = () => {
   }, [activities, categoryFilter, search]);
 
   return (
-    <div className="space-y-4 max-w-5xl">
+    <div className="space-y-4 w-full">
       <div>
         <h2 className="text-[20px] font-bold text-[#F4F8F5]">Activity Log</h2>
         <p className="text-[12.5px] text-[#899C95]">

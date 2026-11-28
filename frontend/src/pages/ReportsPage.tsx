@@ -112,10 +112,10 @@ export const ReportsPage: React.FC = () => {
 
   if (user.role !== 'admin') {
     return (
-      <div className="tl-card p-8 text-center max-w-lg mx-auto mt-8 space-y-3">
-        <Lock className="w-7 h-7 text-[#F5CA67] mx-auto" />
-        <h2 className="text-[17px] font-bold text-[#F4F8F5]">Administrator Reports Only</h2>
-        <p className="text-[13px] text-[#899C95]">
+      <div className="tl-card p-8 w-full space-y-3">
+        <Lock className="w-7 h-7 text-[#F5CA67]" />
+        <h2 className="text-[18px] font-bold text-[#F4F8F5]">Administrator Reports Only</h2>
+        <p className="text-[13.5px] text-[#899C95] max-w-2xl">
           Association financial reports are restricted to authorised Association Administrators.
         </p>
       </div>

@@ -12,6 +12,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
 import { useLedger } from '../../context/LedgerContext';
 import { useRouter } from '../../lib/router';
 import { RoutePath } from '../../types/ledger';
@@ -44,11 +45,22 @@ const MANAGEMENT_NAV: NavItem[] = [
 
 export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) => {
   const { pathname, navigate } = useRouter();
+  const { signOut } = useAuth();
   const { association, user, addToast } = useLedger();
 
   const handleGo = (path: RoutePath) => {
     navigate(path);
     onCloseMobile();
+  };
+
+  const handleSignOut = async () => {
+    await signOut();
+    addToast({
+      variant: 'info',
+      title: 'Signed out of TaxiLedger',
+      description: 'Your session has been cleared.',
+    });
+    handleGo('/signin');
   };
 
   const renderSection = (title: string, items: NavItem[]) => {
@@ -97,7 +109,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
     .toUpperCase();
 
   const sidebarContent = (
-    <aside className="flex flex-col h-full w-[224px] shrink-0 bg-[#001310] border-r border-[#183A32] select-none no-print">
+    <aside className="flex flex-col h-full min-h-screen w-[232px] shrink-0 bg-[#001310] border-r border-[#183A32] select-none no-print">
       {/* Top Logo & Wordmark */}
       <div className="h-[58px] px-4 flex items-center justify-between border-b border-[#183A32]/70 shrink-0">
         <button
@@ -135,7 +147,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
         {renderSection('Main', MAIN_NAV)}
         {renderSection('Management', MANAGEMENT_NAV)}
 
-        {/* Quick Transparency Promo Card (matches reference sidebar card) */}
+        {/* Quick Transparency Promo Card */}
         <div className="tl-promo-card rounded-2xl p-3.5 mt-2">
           <div className="w-7 h-7 rounded-lg bg-[#B5FF43]/15 border border-[#B5FF43]/30 flex items-center justify-center text-[#B5FF43] mb-2.5">
             <ShieldCheck className="w-4 h-4" />
@@ -186,16 +198,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
 
           <button
             type="button"
-            onClick={() => {
-              addToast({
-                variant: 'info',
-                title: 'Returned to TaxiLedger Home',
-                description: 'You exited the association dashboard view.',
-              });
-              handleGo('/');
-            }}
-            title="Sign out to Landing Page"
-            aria-label="Logout"
+            onClick={() => void handleSignOut()}
+            title="Sign out"
+            aria-label="Sign out"
             className="p-1.5 rounded-lg text-[#899C95] hover:text-[#F27676] hover:bg-[#0B2924] transition shrink-0 cursor-pointer"
           >
             <LogOut className="w-4 h-4" />
@@ -207,10 +212,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
 
   return (
     <>
-      {/* Desktop Fixed Sidebar */}
-      <div className="hidden lg:block h-full">{sidebarContent}</div>
+      <div className="hidden lg:block sticky top-0 h-screen">{sidebarContent}</div>
 
-      {/* Mobile / Tablet Slide-over Drawer */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div

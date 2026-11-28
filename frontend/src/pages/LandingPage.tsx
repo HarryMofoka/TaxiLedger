@@ -17,6 +17,7 @@ import { CardWaveOverlay } from '../components/Icons';
 import { Navbar } from '../components/Navbar';
 import { PhoneMockup } from '../components/PhoneMockup';
 import { ToastContainer } from '../components/shared/ToastContainer';
+import { useAuth } from '../context/AuthContext';
 import { useLedger } from '../context/LedgerContext';
 import { useWallet } from '../context/WalletContext';
 import {
@@ -28,6 +29,7 @@ import { useRouter } from '../lib/router';
 
 export const LandingPage: React.FC = () => {
   const { navigate } = useRouter();
+  const { authUser } = useAuth();
   const { operators, contributions, addToast } = useLedger();
   const { address, connect, error } = useWallet();
 
@@ -117,8 +119,11 @@ export const LandingPage: React.FC = () => {
 
       <Navbar
         activeSection={activeSection}
+        isAuthenticated={Boolean(authUser)}
         onNavigate={scrollToSection}
         onOpenDashboard={() => navigate('/dashboard')}
+        onOpenSignIn={() => navigate('/signin')}
+        onOpenSignUp={() => navigate('/signup')}
         onOpenVerifyPage={() => navigate('/verify')}
         walletAddress={address}
         onConnectWallet={() => void handleConnect()}

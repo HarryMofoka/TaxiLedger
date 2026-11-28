@@ -215,7 +215,7 @@ export const VerifyPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-5">
+    <div className="w-full space-y-5">
       {/* Header Banner */}
       <div className="tl-card-elevated p-5 sm:p-6">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B5FF43]/12 border border-[#B5FF43]/30 text-[#B5FF43] text-[11.5px] font-semibold">

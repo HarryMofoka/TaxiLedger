@@ -18,6 +18,8 @@ export type OperatorStatus = 'Active' | 'Inactive';
 
 export type RoutePath =
   | '/'
+  | '/signin'
+  | '/signup'
   | '/dashboard'
   | '/operators'
   | '/contributions'

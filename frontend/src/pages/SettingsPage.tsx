@@ -3,6 +3,7 @@ import {
   Bell,
   Building2,
   Database,
+  LogOut,
   RefreshCw,
   RotateCcw,
   Save,
@@ -10,6 +11,7 @@ import {
   User,
   Wallet,
 } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 import { useLedger } from '../context/LedgerContext';
 import { useWallet } from '../context/WalletContext';
 import {
@@ -23,13 +25,13 @@ import { UserRole } from '../types/ledger';
 type SettingsTab = 'account' | 'association' | 'wallet' | 'notifications' | 'security';
 
 export const SettingsPage: React.FC = () => {
+  const { authUser, profile, signOut } = useAuth();
   const {
     user,
     association,
     notifications,
     workspaceMode,
     setWorkspaceMode,
-    setUserRole,
     updateUserProfile,
     updateNotificationSettings,
     resetDemoWorkspace,
@@ -60,7 +62,7 @@ export const SettingsPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-4 max-w-5xl">
+    <div className="space-y-4 w-full">
       <div>
         <h2 className="text-[20px] font-bold text-[#F4F8F5]">Settings</h2>
         <p className="text-[12.5px] text-[#899C95]">
@@ -93,7 +95,7 @@ export const SettingsPage: React.FC = () => {
 
       {/* Account */}
       {tab === 'account' && (
-        <form onSubmit={handleSaveAccount} className="tl-card p-5 space-y-4 max-w-2xl">
+        <form onSubmit={handleSaveAccount} className="tl-card p-6 space-y-4 w-full">
           <h3 className="text-[15px] font-semibold text-[#F4F8F5]">Account Profile</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <label className="block space-y-1">
@@ -137,7 +139,7 @@ export const SettingsPage: React.FC = () => {
 
       {/* Association & Data Workspace */}
       {tab === 'association' && (
-        <div className="space-y-4 max-w-2xl">
+        <div className="space-y-4 w-full">
           <div className="tl-card p-5 space-y-3">
             <h3 className="text-[15px] font-semibold text-[#F4F8F5]">Association Details</h3>
             <p className="text-[12.5px] text-[#899C95]">
@@ -207,7 +209,7 @@ export const SettingsPage: React.FC = () => {
 
       {/* Wallet & Network */}
       {tab === 'wallet' && (
-        <div className="tl-card p-5 space-y-4 max-w-2xl">
+        <div className="tl-card p-6 space-y-4 w-full">
           <h3 className="text-[15px] font-semibold text-[#F4F8F5]">Wallet & Avalanche Fuji Network</h3>
           <div className="space-y-2.5 text-[12.5px]">
             <div className="flex justify-between p-3 rounded-xl bg-[#001815] border border-[#183A32]">
@@ -279,7 +281,7 @@ export const SettingsPage: React.FC = () => {
 
       {/* Notifications */}
       {tab === 'notifications' && (
-        <div className="tl-card p-5 space-y-3.5 max-w-2xl">
+        <div className="tl-card p-6 space-y-3.5 w-full">
           <h3 className="text-[15px] font-semibold text-[#F4F8F5]">Notification Preferences</h3>
           {(
             [
@@ -328,59 +330,91 @@ export const SettingsPage: React.FC = () => {
 
       {/* Security & Roles */}
       {tab === 'security' && (
-        <div className="tl-card p-5 space-y-4 max-w-3xl">
-          <div>
-            <h3 className="text-[15px] font-semibold text-[#F4F8F5]">
-              Role-Based Access Control Preview
-            </h3>
-            <p className="text-[12px] text-[#899C95] mt-1 leading-relaxed">
-              Backend authentication and on-chain <code className="font-mono">TaxiLedger.sol</code> admin roles are tracked in Milestone 2/5. Switch roles below to verify UI access boundaries across Administrator, Operator, and Public Visitor permissions.
-            </p>
+        <div className="tl-card p-6 space-y-5 w-full">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#183A32] pb-4">
+            <div>
+              <h3 className="text-[16px] font-semibold text-[#F4F8F5]">
+                Authenticated Session & Database Access Control
+              </h3>
+              <p className="text-[12.5px] text-[#899C95] mt-1 leading-relaxed">
+                Roles and association isolation are enforced at the Postgres Row-Level Security (RLS) layer in Supabase.
+              </p>
+            </div>
+            {authUser && (
+              <button
+                type="button"
+                onClick={async () => {
+                  await signOut();
+                  navigate('/signin');
+                }}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#F27676]/40 bg-[#F27676]/10 hover:bg-[#F27676]/20 text-[#F27676] text-[12.5px] font-semibold cursor-pointer shrink-0"
+              >
+                <LogOut className="w-4 h-4" /> Sign Out
+              </button>
+            )}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-[13px]">
+            <div className="p-4 rounded-xl bg-[#001815] border border-[#183A32]">
+              <div className="text-[11px] text-[#899C95]">Signed-In Account</div>
+              <div className="mt-1 font-semibold text-[#F4F8F5] break-all">
+                {authUser?.email || user.email || 'Not signed in'}
+              </div>
+            </div>
+            <div className="p-4 rounded-xl bg-[#001815] border border-[#183A32]">
+              <div className="text-[11px] text-[#899C95]">Authoritative Role</div>
+              <div className="mt-1 font-semibold text-[#B5FF43]">
+                {profile?.role === 'admin'
+                  ? 'Association Administrator'
+                  : profile?.role === 'operator'
+                    ? 'Taxi Operator'
+                    : user.title}
+              </div>
+            </div>
+            <div className="p-4 rounded-xl bg-[#001815] border border-[#183A32]">
+              <div className="text-[11px] text-[#899C95]">Association Tenant</div>
+              <div className="mt-1 font-semibold text-[#70ECA3] truncate">{association.name}</div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
             {(
               [
                 {
                   role: 'admin' as UserRole,
                   title: 'Association Administrator',
-                  desc: 'Full dashboard, register operators, record contributions, reports, and association settings.',
+                  desc: 'Full dashboard, register operators, record contributions, reports, and association settings (enforced via Postgres RLS).',
                 },
                 {
                   role: 'operator' as UserRole,
                   title: 'Taxi Operator',
-                  desc: 'Scoped to own contribution history and verification references. Cannot register operators or record contributions.',
+                  desc: 'Scoped via Postgres RLS strictly to own operator profile, personal contribution history, and receipt verification.',
                 },
                 {
                   role: 'public' as UserRole,
                   title: 'Public Visitor',
-                  desc: 'Public landing page and independent payment verification only. Blocked from private association dashboards.',
+                  desc: 'Public landing page and independent Avalanche Fuji payment verification without access to private dashboards.',
                 },
               ]
             ).map((opt) => {
               const active = user.role === opt.role;
               return (
-                <button
+                <div
                   key={opt.role}
-                  type="button"
-                  onClick={() => {
-                    setUserRole(opt.role);
-                    if (opt.role === 'public') navigate('/verify');
-                  }}
-                  className={`p-4 rounded-xl border text-left transition cursor-pointer ${
+                  className={`p-4 rounded-xl border text-left ${
                     active
                       ? 'bg-[#B5FF43]/12 border-[#B5FF43]/40'
-                      : 'bg-[#001815] border-[#183A32] hover:bg-[#0B2924]'
+                      : 'bg-[#001815] border-[#183A32]'
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-[13px] font-semibold text-[#F4F8F5]">{opt.title}</span>
                     {active && (
-                      <span className="text-[10px] font-bold uppercase text-[#B5FF43]">Active</span>
+                      <span className="text-[10px] font-bold uppercase text-[#B5FF43]">Current</span>
                     )}
                   </div>
-                  <p className="mt-1.5 text-[11.5px] text-[#899C95] leading-relaxed">{opt.desc}</p>
-                </button>
+                  <p className="mt-1.5 text-[12px] text-[#899C95] leading-relaxed">{opt.desc}</p>
+                </div>
               );
             })}
           </div>

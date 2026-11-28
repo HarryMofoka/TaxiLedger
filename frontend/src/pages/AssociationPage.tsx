@@ -55,7 +55,7 @@ export const AssociationPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-5 max-w-5xl">
+    <div className="space-y-5 w-full">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <h2 className="text-[20px] font-bold text-[#F4F8F5]">Association Management</h2>

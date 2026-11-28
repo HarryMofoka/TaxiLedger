@@ -3,6 +3,8 @@ import { RoutePath } from '../types/ledger';
 
 const VALID_ROUTES: RoutePath[] = [
   '/',
+  '/signin',
+  '/signup',
   '/dashboard',
   '/operators',
   '/contributions',

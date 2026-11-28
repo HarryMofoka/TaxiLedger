@@ -24,6 +24,8 @@ interface TopbarProps {
 
 const ROUTE_TITLES: Record<RoutePath, string> = {
   '/': 'Home',
+  '/signin': 'Sign In',
+  '/signup': 'Sign Up',
   '/dashboard': 'Overview',
   '/operators': 'Operators',
   '/contributions': 'Contributions',

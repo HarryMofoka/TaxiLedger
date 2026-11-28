@@ -100,11 +100,11 @@ export const OperatorsPage: React.FC = () => {
 
   if (user.role !== 'admin') {
     return (
-      <div className="tl-card p-8 text-center max-w-lg mx-auto mt-8 space-y-3">
-        <Lock className="w-7 h-7 text-[#F5CA67] mx-auto" />
-        <h2 className="text-[17px] font-bold text-[#F4F8F5]">Restricted Association Directory</h2>
-        <p className="text-[13px] text-[#899C95] leading-relaxed">
-          Only authorised Association Administrators can view private operator contact information or register taxi operators. Switch to the Administrator role in Settings to inspect this view.
+      <div className="tl-card p-8 w-full space-y-3">
+        <Lock className="w-7 h-7 text-[#F5CA67]" />
+        <h2 className="text-[18px] font-bold text-[#F4F8F5]">Restricted Association Directory</h2>
+        <p className="text-[13.5px] text-[#899C95] leading-relaxed max-w-2xl">
+          Only authorised Association Administrators can view private operator contact information or register taxi operators. Sign in with an Association Administrator account to manage operators.
         </p>
       </div>
     );
