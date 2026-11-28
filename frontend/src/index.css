@@ -2,28 +2,102 @@
 
 @layer base {
   :root {
-    --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+    --font-sans: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+    /* TaxiLedger LittleBee Dark Fintech Design Tokens */
+    --tl-outer-bg: #557C63;
+    --tl-surface: #001B18;
+    --tl-sidebar: #001310;
+    --tl-card: #061F1C;
+    --tl-card-elevated: #0B2924;
+    --tl-lime: #B5FF43;
+    --tl-mint: #70ECA3;
+    --tl-text-primary: #F4F8F5;
+    --tl-text-secondary: #899C95;
+    --tl-border: #183A32;
+    --tl-success: #63E99B;
+    --tl-warning: #F5CA67;
+    --tl-error: #F27676;
   }
 
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #e9fdf3;
-    color: #0b1c16;
+    background-color: #001B18;
+    color: #F4F8F5;
   }
 
   body {
     margin: 0;
     overflow-x: hidden;
-    background:
-      radial-gradient(ellipse 80% 50% at 15% 8%, rgba(255, 255, 255, 0.92), transparent 65%),
-      radial-gradient(ellipse 70% 55% at 85% 32%, rgba(154, 245, 180, 0.36), transparent 65%),
-      radial-gradient(ellipse 90% 60% at 25% 58%, rgba(167, 243, 208, 0.42), transparent 65%),
-      radial-gradient(ellipse 70% 50% at 78% 78%, rgba(134, 239, 172, 0.35), transparent 65%),
-      linear-gradient(180deg, #effef6 0%, #dbfbe9 38%, #e6fdf1 68%, #d2f9e5 100%);
+    background-color: #001B18;
   }
 }
 
+/* Preserved Landing Page Light Mint Backdrop */
+.landing-bg {
+  color: #0b1c16;
+  background:
+    radial-gradient(ellipse 80% 50% at 15% 8%, rgba(255, 255, 255, 0.92), transparent 65%),
+    radial-gradient(ellipse 70% 55% at 85% 32%, rgba(154, 245, 180, 0.36), transparent 65%),
+    radial-gradient(ellipse 90% 60% at 25% 58%, rgba(167, 243, 208, 0.42), transparent 65%),
+    radial-gradient(ellipse 70% 50% at 78% 78%, rgba(134, 239, 172, 0.35), transparent 65%),
+    linear-gradient(180deg, #effef6 0%, #dbfbe9 38%, #e6fdf1 68%, #d2f9e5 100%);
+}
+
+/* Dashboard LittleBee Outer Frame & Surfaces */
+.tl-app-backdrop {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(112, 236, 163, 0.16), transparent 45%),
+    radial-gradient(circle at 88% 92%, rgba(181, 255, 67, 0.1), transparent 42%),
+    #557C63;
+}
+
+.tl-card {
+  background-color: #061F1C;
+  border: 1px solid #183A32;
+  border-radius: 16px;
+}
+
+.tl-card-elevated {
+  background: linear-gradient(160deg, #0B2924 0%, #061F1C 100%);
+  border: 1px solid #1C443A;
+  border-radius: 16px;
+}
+
+.tl-nav-active {
+  background: linear-gradient(90deg, rgba(181, 255, 67, 0.16) 0%, rgba(112, 236, 163, 0.08) 55%, rgba(11, 41, 36, 0.6) 100%);
+  border: 1px solid rgba(112, 236, 163, 0.25);
+  box-shadow: inset 0 1px 0 rgba(181, 255, 67, 0.12);
+}
+
+.tl-promo-card {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(181, 255, 67, 0.18), transparent 55%),
+    linear-gradient(155deg, #0C2E26 0%, #051B17 100%);
+  border: 1px solid #1E473D;
+}
+
+/* Subtle dark custom scrollbar */
+.tl-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.tl-scroll::-webkit-scrollbar-track {
+  background: #001310;
+}
+
+.tl-scroll::-webkit-scrollbar-thumb {
+  background: #183A32;
+  border-radius: 999px;
+}
+
+.tl-scroll::-webkit-scrollbar-thumb:hover {
+  background: #285B4F;
+}
+
+/* Preserved Landing Page Helpers */
 .dark-emerald-card {
   background:
     radial-gradient(circle at 18% 12%, rgba(74, 222, 128, 0.14), transparent 52%),
@@ -61,4 +135,29 @@
     0 35px 70px -15px rgba(5, 24, 17, 0.52),
     0 14px 30px -10px rgba(8, 38, 28, 0.34),
     inset 0 0 0 2px rgba(255, 255, 255, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body, html, .tl-app-backdrop {
+    background: #ffffff !important;
+    color: #0b1c16 !important;
+  }
+  .tl-card, .tl-card-elevated {
+    background: #ffffff !important;
+    color: #0b1c16 !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+  }
 }
