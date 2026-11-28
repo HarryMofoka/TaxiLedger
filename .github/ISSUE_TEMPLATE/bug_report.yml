@@ -1,0 +1,104 @@
+name: Bug Report
+description: Report a defect, crash, or unexpected behaviour in TaxiLedger.
+title: "[Bug]: "
+labels:
+  - "type: bug"
+  - "status: needs-triage"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Help us reproduce and resolve the bug quickly by filling in as much detail as possible. **Never paste private keys, `.env` contents, or seed phrases.**
+
+  - type: input
+    id: bug-title
+    attributes:
+      label: Bug Title
+      description: Short summary of the bug.
+      placeholder: "e.g., Wallet disconnect does not reset operator session state"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: A clear and concise description of what went wrong.
+      placeholder: "Explain the issue..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps-to-reproduce
+    attributes:
+      label: Steps to Reproduce
+      description: Exact numbered steps to trigger the behaviour.
+      value: |
+        1. Go to '...'
+        2. Run or click '...'
+        3. Observe error
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-behaviour
+    attributes:
+      label: Expected Behaviour
+      description: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual-behaviour
+    attributes:
+      label: Actual Behaviour
+      description: What actually happened instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs-screenshots
+    attributes:
+      label: Screenshots or Error Logs
+      description: Paste console logs, revert messages, or attach screenshots (redact any secrets).
+      render: shell
+    validations:
+      required: false
+
+  - type: input
+    id: environment
+    attributes:
+      label: Browser / Environment
+      description: Include OS, browser, wallet extension, Node.js version, and network (e.g., Hardhat local or Avalanche Fuji 43113).
+      placeholder: "e.g., Windows 11, Chrome 130, MetaMask, Node v22.14.0, Fuji (43113)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      description: Impact of this bug on functionality or security.
+      options:
+        - "priority: critical"
+        - "priority: high"
+        - "priority: medium"
+        - "priority: low"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Relevant Component
+      description: Which component is affected?
+      options:
+        - "component: smart-contract"
+        - "component: frontend"
+        - "component: backend"
+        - "component: integration"
+        - "component: wallet"
+        - "component: deployment"
+        - "component: documentation"
+    validations:
+      required: true

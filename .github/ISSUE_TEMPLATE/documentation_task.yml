@@ -1,0 +1,51 @@
+name: Documentation Task
+description: Request new documentation, updates to guides, or clarifications in README and docs/.
+title: "[Docs]: "
+labels:
+  - "type: documentation"
+  - "component: documentation"
+  - "status: needs-triage"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep TaxiLedger clear and easy to onboard, deploy, and demonstrate by logging documentation tasks here.
+
+  - type: input
+    id: doc-section
+    attributes:
+      label: Documentation Section
+      description: Target file or section (e.g., README.md, docs/architecture.md, docs/deployment.md, docs/demo-guide.md).
+      placeholder: "e.g., docs/deployment.md -> Contract Verification on Snowtrace"
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-to-document
+    attributes:
+      label: What Needs to Be Documented
+      description: Outline the topics, commands, diagrams, or decisions that should be added or updated.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: intended-audience
+    attributes:
+      label: Intended Audience
+      description: Who will primarily read this documentation?
+      options:
+        - "Contributors / Developers"
+        - "Hackathon Judges / Evaluators"
+        - "Taxi Association Administrators"
+        - "End Users / Operators"
+        - "All Audiences"
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-outcome
+    attributes:
+      label: Expected Outcome
+      description: What should a reader be able to understand or accomplish after reading this update?
+    validations:
+      required: true

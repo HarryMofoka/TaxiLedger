@@ -1,0 +1,97 @@
+name: Feature Request
+description: Propose a new feature or capability for TaxiLedger.
+title: "[Feature]: "
+labels:
+  - "type: feature"
+  - "status: needs-triage"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for proposing a feature for **TaxiLedger**! Please provide clear, actionable details so the team can prioritise and scope this work effectively.
+
+  - type: input
+    id: feature-title
+    attributes:
+      label: Feature Title
+      description: A concise summary of the feature being requested.
+      placeholder: "e.g., Record member contributions with on-chain receipt IDs"
+    validations:
+      required: true
+
+  - type: textarea
+    id: feature-description
+    attributes:
+      label: Feature Description
+      description: Clearly describe what the feature should do and who will use it (association admin, taxi operator, verifier).
+      placeholder: "Describe the capability and expected user workflow..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem-solved
+    attributes:
+      label: Problem Being Solved
+      description: What transparency, operational, or technical problem does this feature solve?
+      placeholder: "Explain the current gap or pain point..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed-implementation
+    attributes:
+      label: Proposed Implementation
+      description: Outline the suggested technical approach (smart contract functions, UI components, hooks, scripts, etc.).
+      placeholder: "Suggest architecture, contract methods, or UI structure..."
+    validations:
+      required: false
+
+  - type: textarea
+    id: expected-outcome
+    attributes:
+      label: Expected Outcome
+      description: What measurable result should exist once this feature is merged?
+      placeholder: "Define what success looks like..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance Criteria
+      description: List verifiable conditions required to mark this issue Done.
+      value: |
+        - [ ] Functionality implemented according to specification
+        - [ ] Automated tests added or updated and passing
+        - [ ] Documentation updated where applicable
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: How urgent is this feature for TaxiLedger milestones?
+      options:
+        - "priority: critical"
+        - "priority: high"
+        - "priority: medium"
+        - "priority: low"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Relevant Project Component
+      description: Which part of TaxiLedger does this feature primarily affect?
+      options:
+        - "component: smart-contract"
+        - "component: frontend"
+        - "component: backend"
+        - "component: integration"
+        - "component: wallet"
+        - "component: deployment"
+        - "component: documentation"
+    validations:
+      required: true

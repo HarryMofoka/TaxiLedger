@@ -1,0 +1,83 @@
+name: Smart Contract Issue
+description: Report a smart contract bug, edge case, access control flaw, or security concern on Hardhat or Avalanche Fuji.
+title: "[Contract]: "
+labels:
+  - "component: smart-contract"
+  - "status: needs-triage"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template for Solidity contract behaviour, access control, validation, events, gas issues, or on-chain transaction anomalies. **Never share private keys or wallet seed phrases.**
+
+  - type: input
+    id: contract-affected
+    attributes:
+      label: Contract or Function Affected
+      description: Specify the Solidity contract file and function signature.
+      placeholder: "e.g., contracts/TaxiLedger.sol -> recordContribution(address, uint256, string)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Detailed description of the smart contract issue or vulnerability.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-behaviour
+    attributes:
+      label: Expected Behaviour
+      description: Expected state transition, return value, event emission, or revert condition.
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual-behaviour
+    attributes:
+      label: Actual Behaviour
+      description: Observed state transition, revert reason, or incorrect output.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction-steps
+    attributes:
+      label: Reproduction Steps
+      description: Commands, Hardhat test case, or call parameters required to reproduce the issue.
+      value: |
+        1. Compile with `npm run compile`
+        2. Run `npm test` (or call function with parameters ...)
+        3. Observe behaviour
+    validations:
+      required: true
+
+  - type: input
+    id: tx-hash
+    attributes:
+      label: Relevant Transaction Hash (if available)
+      description: Avalanche Fuji (Chain ID 43113) transaction hash or Snowtrace link, if reproduced on testnet.
+      placeholder: "0x... or https://testnet.snowtrace.io/tx/0x..."
+    validations:
+      required: false
+
+  - type: textarea
+    id: test-results
+    attributes:
+      label: Test Results
+      description: Output from `npm test` or Hardhat execution showing the failing case.
+      render: shell
+    validations:
+      required: false
+
+  - type: textarea
+    id: security-implications
+    attributes:
+      label: Security Implications
+      description: Assess risk to access control, contribution integrity, fund safety, or verification accuracy.
+      placeholder: "e.g., Could an unauthorised account alter contribution history or spoof a receipt?"
+    validations:
+      required: true

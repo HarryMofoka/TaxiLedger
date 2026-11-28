@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: TaxiLedger Documentation
+    url: https://github.com/HarryMofoka/TaxiLedger/tree/main/docs
+    about: Read architecture, deployment, roadmap, and demo guides before opening an issue.
+  - name: Contribution Guidelines
+    url: https://github.com/HarryMofoka/TaxiLedger/blob/main/CONTRIBUTING.md
+    about: Review branching conventions, commit rules, and PR expectations.

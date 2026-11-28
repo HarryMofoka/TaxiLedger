@@ -1,0 +1,9 @@
+# TaxiLedger Code Owners
+# Reviews from owners are requested automatically when matching files change in a Pull Request.
+
+*                       @HarryMofoka
+/contracts/             @HarryMofoka
+/scripts/               @HarryMofoka
+/test/                  @HarryMofoka
+/docs/                  @HarryMofoka
+/.github/               @HarryMofoka

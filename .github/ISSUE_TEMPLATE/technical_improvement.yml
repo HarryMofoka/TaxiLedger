@@ -1,0 +1,60 @@
+name: Technical Improvement
+description: Propose a refactoring, performance optimisation, developer-experience improvement, or architectural upgrade.
+title: "[Improvement]: "
+labels:
+  - "type: enhancement"
+  - "status: needs-triage"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template for architectural refinements, gas optimisations, refactoring, CI improvements, or code quality upgrades.
+
+  - type: input
+    id: improvement-title
+    attributes:
+      label: Improvement Title
+      description: Short title describing the technical improvement.
+      placeholder: "e.g., Migrate smart contract error strings to Solidity custom errors"
+    validations:
+      required: true
+
+  - type: textarea
+    id: current-implementation
+    attributes:
+      label: Current Implementation
+      description: Describe how this area currently works and include file paths or references.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed-improvement
+    attributes:
+      label: Proposed Improvement
+      description: Describe the target design or refactor in detail.
+    validations:
+      required: true
+
+  - type: textarea
+    id: technical-justification
+    attributes:
+      label: Technical Justification
+      description: Why is this change worth making now rather than later?
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-benefits
+    attributes:
+      label: Expected Benefits
+      description: Quantifiable or qualitative gains (gas savings, maintainability, type safety, test coverage, UX).
+    validations:
+      required: true
+
+  - type: textarea
+    id: potential-risks
+    attributes:
+      label: Potential Risks
+      description: List any breaking changes, migration effort, or regression risks and how to mitigate them.
+    validations:
+      required: true
